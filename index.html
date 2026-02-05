@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPICE SQUARE</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background:#fffaf4;
+}
+header{
+  background:#b71c1c;
+  color:white;
+  padding:15px;
+  text-align:center;
+}
+section{
+  padding:15px;
+}
+h2{
+  color:#b71c1c;
+  border-bottom:2px solid #ddd;
+}
+.item{
+  display:flex;
+  justify-content:space-between;
+  padding:6px 0;
+}
+button{
+  background:#b71c1c;
+  color:white;
+  border:none;
+  padding:12px;
+  width:100%;
+  font-size:16px;
+  border-radius:5px;
+}
+#orderBox{
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  background:#4caf50;
+  color:white;
+  padding:15px;
+  display:none;
+  border-radius:8px;
+}
+#adminPanel{
+  display:none;
+}
+input{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>SPICE SQUARE</h1>
+<p>Taste That Brings You Back</p>
+</header>
+
+<section id="customer">
+
+<h2>NON-VEG PIZZA</h2>
+<div class="item"><span>Chicken Pizza</span><span>₹150</span></div>
+<div class="item"><span>Chicken Garlic Pizza</span><span>₹200</span></div>
+<div class="item"><span>Chicken Tandoori Pizza</span><span>₹220</span></div>
+<div class="item"><span>Chicken Makhani Pizza</span><span>₹250</span></div>
+<div class="item"><span>Chicken Cheese Blast Pizza</span><span>₹260</span></div>
+<div class="item"><span>Chicken Burger Pizza</span><span>₹270</span></div>
+
+<h2>VEG PIZZA</h2>
+<div class="item"><span>Margherita Pizza</span><span>₹90</span></div>
+<div class="item"><span>Italian Pizza</span><span>₹120</span></div>
+<div class="item"><span>Garlic Pizza</span><span>₹130</span></div>
+<div class="item"><span>Paneer Tikka Pizza</span><span>₹160</span></div>
+<div class="item"><span>Paneer Punjabi Pizza</span><span>₹180</span></div>
+
+<h2>BURGER</h2>
+<div class="item"><span>Chicken Burger</span><span>₹120</span></div>
+<div class="item"><span>Chicken Tandoori Burger</span><span>₹140</span></div>
+<div class="item"><span>Chicken Makhani Burger</span><span>₹150</span></div>
+<div class="item"><span>Tandoori Burger</span><span>₹90</span></div>
+<div class="item"><span>Veg Burger</span><span>₹80</span></div>
+
+<h2>HOTDOG</h2>
+<div class="item"><span>Veg Hotdog</span><span>₹100</span></div>
+<div class="item"><span>Non-Veg Hotdog</span><span>₹150</span></div>
+
+<h2>SANDWICH</h2>
+<div class="item"><span>Masala Cheese Sandwich</span><span>₹80</span></div>
+<div class="item"><span>Veg-Cheese Sandwich</span><span>₹90</span></div>
+<div class="item"><span>Chicken Tandoori Sandwich</span><span>₹160</span></div>
+<div class="item"><span>Chicken Masala Sandwich</span><span>₹170</span></div>
+
+<h2>OTHERS</h2>
+<div class="item"><span>French Fries</span><span>₹60</span></div>
+
+<h2>Delivery</h2>
+<button onclick="getLocation()">Allow Location & Show Final Price</button>
+<p id="price"></p>
+
+<button onclick="placeOrder()">Place Order</button>
+
+<p>
+📍 Aman Nagar Chowkdi, Char Rasta, Bhuj-Kutch<br>
+📞 87803 43199
+</p>
+
+</section>
+
+<!-- ORDER SUCCESS -->
+<div id="orderBox">✅ Order Successful!</div>
+
+<!-- ADMIN PANEL -->
+<section id="adminPanel">
+<h2>ADMIN PANEL</h2>
+<input placeholder="Today Orders">
+<input placeholder="Total Sales">
+<button onclick="alert('Saved')">Save</button>
+</section>
+
+<script>
+let basePrice = 200;
+
+function getLocation(){
+  navigator.geolocation.getCurrentPosition(()=>{
+    let delivery = 30;
+    document.getElementById("price").innerText =
+      "Final Price: ₹" + (basePrice + delivery);
+  });
+}
+
+function placeOrder(){
+  document.getElementById("orderBox").style.display="block";
+  setTimeout(()=>{
+    document.getElementById("orderBox").style.display="none";
+  },3000);
+}
+
+if(window.location.hash === "#admin"){
+  document.getElementById("customer").style.display="none";
+  document.getElementById("adminPanel").style.display="block";
+}
+</script>
+
+</body>
+</html>
